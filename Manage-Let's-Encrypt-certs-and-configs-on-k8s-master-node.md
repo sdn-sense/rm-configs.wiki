@@ -7,6 +7,10 @@ kubectl create secret generic sense-httpdcert --from-file=httpdcert=/etc/letsenc
 kubectl create secret generic sense-hostkey --from-file=hostkey=/etc/letsencrypt/live/180-131.research.maxgigapop.net/privkey.pem
 kubectl create secret generic sense-hostcert --from-file=hostcert=/etc/letsencrypt/live/180-131.research.maxgigapop.net/cert.pem
 kubectl create secret generic sense-httpdfullchain --from-file=httpdfullchain=/etc/letsencrypt/live/180-131.research.maxgigapop.net/fullchain.pem
+
+kubectl create secret generic sense-agent-hostkey --from-file=hostkey=/etc/letsencrypt/live/180-131.research.maxgigapop.net/privkey.pem
+kubectl create secret generic sense-agent-hostcert --from-file=hostcert=/etc/letsencrypt/live/180-131.research.maxgigapop.net/cert.pem
+
 ```
 
 * Create configmap
@@ -22,6 +26,7 @@ openssl x509 -in /etc/letsencrypt/live/180-131.research.maxgigapop.net/cert.pem 
 * Delete all cert secret files
 ```
 kubectl delete secret sense-httpdprivkey sense-httpdcert sense-hostcert sense-hostkey sense-httpdfullchain
+kubectl delete secret sense-agent-hostkey sense-agent-hostcert
 ```
 
 * Renew cert
