@@ -43,3 +43,18 @@ firewall-cmd --reload
 # Use the above procedures to re-create the secrets and then:
 kubectl rollout restart deployment sitefe siterm-agent01 siterm-agent02
 ```
+
+
+* Use self-signed certs instead:
+```
+
+kubectl create secret generic sense-httpdprivkey --from-file=httpdprivkey=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/privkey.pem
+kubectl create secret generic sense-httpdcert --from-file=httpdcert=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/cert.pem
+kubectl create secret generic sense-hostkey --from-file=hostkey=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/privkey.pem
+kubectl create secret generic sense-hostcert --from-file=hostcert=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/cert.pem
+kubectl create secret generic sense-httpdfullchain --from-file=httpdfullchain=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/fullchain.pem
+
+kubectl create secret generic sense-agent-hostkey --from-file=agent-hostkey=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/privkey.pem
+kubectl create secret generic sense-agent-hostcert --from-file=agent-hostcert=/opt/siterm/installers/fe-docker//conf/etc/httpd/certs/cert.pem
+
+```
